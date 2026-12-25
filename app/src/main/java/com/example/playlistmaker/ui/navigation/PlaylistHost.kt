@@ -79,7 +79,7 @@ fun PlaylistHost(navController: NavHostController, searchViewModel: SearchViewMo
         }
         composable(PlaylistScreen.PLAYLISTS.route) { PlaylistsScreen(playlistsViewModel, { navController.openScreen(PlaylistScreen.NEW_PLAYLIST) }, { navController.navigate("playlist/$it") }, { navController.goBack() }) }
         composable(PlaylistScreen.NEW_PLAYLIST.route) { NewPlaylistScreen(playlistsViewModel) { navController.goBack() } }
-        composable(PlaylistScreen.FAVORITES.route) { FavoritesScreen { navController.goBack() } }
+        composable(PlaylistScreen.FAVORITES.route) { FavoritesScreen(playlistsViewModel, { track -> navController.navigate("details/${Uri.encode(gson.toJson(track))}") }, { navController.goBack() }) }
         composable(PlaylistScreen.PLAYLIST.route, arguments=listOf(navArgument("id"){type=NavType.LongType})) { entry -> val id=entry.arguments?.getLong("id") ?: 0L
             val vm:PlaylistViewModel=koinViewModel { parametersOf(id) }
             com.example.playlistmaker.ui.playlists.PlaylistScreen(playlistViewModel=vm,navigateToTrack={track->navController.navigate("details/${Uri.encode(gson.toJson(track))}")},navigateBack={navController.goBack()}) }
