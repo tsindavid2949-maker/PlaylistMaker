@@ -5,7 +5,12 @@ import com.example.playlistmaker.domain.api.*
 import org.koin.dsl.module
 val repositoryModule=module {
  single { DatabaseMock() }
- factory<TracksRepository>{TracksRepositoryImpl(get())}
+ single<com.example.playlistmaker.data.network.ItunesApi> {
+  retrofit2.Retrofit.Builder().baseUrl("https://itunes.apple.com/")
+   .addConverterFactory(retrofit2.converter.gson.GsonConverterFactory.create()).build()
+   .create(com.example.playlistmaker.data.network.ItunesApi::class.java)
+ }
+ factory<TracksRepository>{TracksRepositoryImpl(get(),get())}
  factory<PlaylistsRepository>{PlaylistsRepositoryImpl(get())}
  factory<SearchHistoryRepository>{SearchHistoryRepositoryImpl(get())}
 }

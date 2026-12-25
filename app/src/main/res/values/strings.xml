@@ -23,7 +23,7 @@
     <string name="pm_check_connection">Проверьте подключение к интернету</string>
     <string name="pm_search_initial">Введите строку для поиска</string>
     <string name="pm_no_tracks">Ничего не найдено</string>
-    <string name="pm_search_error">Ошибка при поиске</string>
+    <string name="pm_search_error">Ошибка сервера или подключения</string>
     <string name="pm_track_subtitle">%1$s • %2$s</string>
     <string name="pm_history">История поиска</string>
     <string name="pm_clear_history">Очистить историю</string>
@@ -34,4 +34,8 @@
     <string name="pm_save">Сохранить</string>
     <string name="pm_toggle_favorite">Добавить или убрать из избранного</string>
     <string name="pm_add_to_playlist">Добавить в плейлист</string>
+    <string name="pm_retry">Обновить</string>
+    <string name="pm_unknown_track">Без названия</string>
+    <string name="pm_unknown_artist">Неизвестный исполнитель</string>
+    <string name="pm_playlist_unavailable">Плейлист недоступен</string>
 </resources>

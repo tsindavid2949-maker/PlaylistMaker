@@ -14,6 +14,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import coil.compose.AsyncImage
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.material3.Button
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -45,6 +49,7 @@ fun SearchScreen(searchViewModel: SearchViewModel, navigateToDetailScreen: (Trac
 
     val state by searchViewModel.searchScreenState.collectAsState()
     val focus = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
     fun submit() { if (query.isNotBlank()) { searchViewModel.searchTracks(query); focus.clearFocus() } }
     ScreenLayout(titleRes = R.string.pm_search, onBackClick = onBackClick) {
         BasicTextField(
@@ -79,7 +84,7 @@ fun SearchScreen(searchViewModel: SearchViewModel, navigateToDetailScreen: (Trac
                         innerTextField()
                     }
                     if (query.isNotEmpty()) {
-                        IconButton(onClick = { query = ""; searchViewModel.clearSearch() }) {
+                        IconButton(onClick = { query = ""; searchViewModel.clearSearch(); focus.clearFocus(); keyboard?.hide() }) {
                             Icon(
                                 painter = painterResource(R.drawable.pm_ic_clear),
                                 contentDescription = stringResource(R.string.pm_clear_search),
@@ -100,12 +105,12 @@ fun SearchScreen(searchViewModel: SearchViewModel, navigateToDetailScreen: (Trac
                 items(history) { word -> Text(word, Modifier.fillMaxWidth().clickable { query = word; submit() }.padding(12.dp)) }
                 item { androidx.compose.material3.TextButton(onClick = searchViewModel::clearHistory) { Text(stringResource(R.string.pm_clear_history)) } }
             }
-        } else SearchResults(state, navigateToDetailScreen)
+        } else SearchResults(state, navigateToDetailScreen, searchViewModel::retry)
     }
 }
 
 @Composable
-private fun SearchResults(state: SearchState, onTrackClick: (Track) -> Unit) {
+private fun SearchResults(state: SearchState, onTrackClick: (Track) -> Unit, retry: () -> Unit) {
     when (state) {
         SearchState.Initial -> InformerState(stringResource(R.string.pm_search_initial), null)
         SearchState.Searching -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -115,24 +120,26 @@ private fun SearchResults(state: SearchState, onTrackClick: (Track) -> Unit) {
                 HorizontalDivider(thickness = 0.5.dp)
             }
         }
-        is SearchState.Fail -> InformerState(stringResource(if (state.empty) R.string.pm_no_tracks else R.string.pm_search_error), if (state.empty) null else stringResource(R.string.pm_check_connection))
+        is SearchState.Fail -> InformerState(stringResource(if (state.empty) R.string.pm_no_tracks else R.string.pm_search_error), if (state.empty) null else stringResource(R.string.pm_check_connection), if(state.empty) null else retry, if(state.empty) R.drawable.pm_empty else R.drawable.pm_error)
     }
 }
 @Composable
-private fun InformerState(title: String, subtitle: String?) {
+private fun InformerState(title: String, subtitle: String?, retry: (() -> Unit)? = null, image: Int? = null) {
     Column(Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        image?.let { Image(painterResource(it), null, Modifier.size(120.dp)); Spacer(Modifier.height(16.dp)) }
         Text(title, fontSize = 18.sp)
+        retry?.let { Button(onClick=it) { Text(stringResource(R.string.pm_retry)) } }
         subtitle?.let { Spacer(Modifier.height(8.dp)); Text(it, color = ScreenGray) }
     }
 }
 @Composable
-private fun TrackListItem(track: Track, onClick: () -> Unit) {
+fun TrackListItem(track: Track, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Image(painterResource(R.drawable.ic_music), null, Modifier.size(45.dp))
+        AsyncImage(model=track.image.takeIf{it.isNotBlank()}, contentDescription=null, modifier=Modifier.size(45.dp), placeholder=painterResource(R.drawable.ic_music), error=painterResource(R.drawable.ic_music), fallback=painterResource(R.drawable.ic_music), contentScale=ContentScale.Crop)
         Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f)) {
-            Text(track.trackName, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(stringResource(R.string.pm_track_subtitle, track.artistName, track.trackTime), fontSize = 11.sp, color = Color.Gray, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(track.trackName.ifBlank{stringResource(R.string.pm_unknown_track)}, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.pm_track_subtitle, track.artistName.ifBlank{stringResource(R.string.pm_unknown_artist)}, track.trackTime), fontSize = 11.sp, color = Color.Gray, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Icon(painterResource(R.drawable.pm_ic_chevron), null, tint = ScreenGray)
     }
