@@ -1,4 +1,11 @@
-package com.example.playlistmaker
+package com.example.playlistmaker.ui.navigation
+import com.example.playlistmaker.domain.model.Track
+import com.example.playlistmaker.ui.search.SearchViewModel
+import com.example.playlistmaker.ui.search.SearchScreen
+import com.example.playlistmaker.ui.main.MainScreen
+import com.example.playlistmaker.ui.settings.SettingsScreen
+import com.example.playlistmaker.ui.details.DetailsScreen
+import com.example.playlistmaker.R
 
 import android.app.Activity
 import android.net.Uri

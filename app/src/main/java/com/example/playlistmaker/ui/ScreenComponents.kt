@@ -1,4 +1,5 @@
-package com.example.playlistmaker
+package com.example.playlistmaker.ui
+import com.example.playlistmaker.R
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*

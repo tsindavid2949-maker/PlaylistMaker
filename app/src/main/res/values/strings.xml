@@ -21,4 +21,8 @@
     <string name="pm_no_handler">Не найдено приложение для выполнения действия</string>
     <string name="pm_details">О треке</string>
     <string name="pm_check_connection">Проверьте подключение к интернету</string>
+    <string name="pm_search_initial">Введите строку для поиска</string>
+    <string name="pm_no_tracks">Ничего не найдено</string>
+    <string name="pm_search_error">Ошибка при поиске</string>
+    <string name="pm_track_subtitle">%1$s • %2$s</string>
 </resources>
