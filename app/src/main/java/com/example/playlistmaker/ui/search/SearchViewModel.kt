@@ -1,13 +1,12 @@
-package com.example.playlistmaker
+package com.example.playlistmaker.ui.search
+import com.example.playlistmaker.domain.api.TracksRepository
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -22,20 +21,15 @@ class SearchViewModel(private val trackRepository: TracksRepository) : ViewModel
         searchJob = viewModelScope.launch {
             _searchScreenState.value = SearchState.Searching
             try {
-                val result = trackRepository.searchTracksContains(query.trim())
-                _searchScreenState.value = if (result.isEmpty()) SearchState.Fail("Ничего не найдено", true)
+                val result = withContext(Dispatchers.IO) { trackRepository.searchTracksContains(query.trim()) }
+                _searchScreenState.value = if (result.isEmpty()) SearchState.Fail(empty = true)
                     else SearchState.Success(result)
             } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { _searchScreenState.value = SearchState.Fail("Ошибка при поиске: ${e.message.orEmpty()}") }
+            catch (e: Exception) { _searchScreenState.value = SearchState.Fail() }
         }
     }
     fun clearSearch() {
         searchJob?.cancel()
         _searchScreenState.value = SearchState.Initial
-    }
-    companion object {
-        fun getViewModelFactory(): ViewModelProvider.Factory = viewModelFactory {
-            initializer { SearchViewModel((this[APPLICATION_KEY] as MyApplication).getTracksRepository()) }
-        }
     }
 }

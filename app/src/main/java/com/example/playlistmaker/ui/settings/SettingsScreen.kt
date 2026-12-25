@@ -1,4 +1,8 @@
-package com.example.playlistmaker
+package com.example.playlistmaker.ui.settings
+import com.example.playlistmaker.ui.ScreenLayout
+import com.example.playlistmaker.ui.ScreenText
+import com.example.playlistmaker.ui.ScreenGray
+import com.example.playlistmaker.R
 
 import android.content.ActivityNotFoundException
 import android.content.Context

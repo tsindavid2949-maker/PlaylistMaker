@@ -1,7 +1,22 @@
 package com.example.playlistmaker
+import com.example.playlistmaker.ui.search.SearchViewModel
 
 import android.app.Application
+import com.example.playlistmaker.data.di.repositoryModule
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.startKoin
+import org.koin.core.module.dsl.viewModel
+import org.koin.dsl.module
+
 class MyApplication : Application() {
-    private val repository: TracksRepository by lazy { TracksRepositoryImpl() }
-    fun getTracksRepository(): TracksRepository = repository
+    override fun onCreate() {
+        super.onCreate()
+        startKoin {
+            androidContext(this@MyApplication)
+            val viewModelModule = module {
+                viewModel { SearchViewModel(get()) }
+            }
+            modules(repositoryModule, viewModelModule)
+        }
+    }
 }

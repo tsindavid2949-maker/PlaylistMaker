@@ -1,4 +1,7 @@
-package com.example.playlistmaker
+package com.example.playlistmaker.ui.details
+import com.example.playlistmaker.domain.model.Track
+import com.example.playlistmaker.ui.ScreenLayout
+import com.example.playlistmaker.R
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text

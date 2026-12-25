@@ -1,5 +1,12 @@
-package com.example.playlistmaker
+package com.example.playlistmaker.ui.search
+import com.example.playlistmaker.domain.model.Track
+import com.example.playlistmaker.ui.ScreenLayout
+import com.example.playlistmaker.ui.ScreenText
+import com.example.playlistmaker.ui.ScreenGray
+import com.example.playlistmaker.R
 
+import androidx.compose.foundation.Image
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.lazy.LazyColumn
@@ -93,12 +100,15 @@ fun SearchScreen(searchViewModel: SearchViewModel, navigateToDetailScreen: (Trac
 @Composable
 private fun SearchResults(state: SearchState, onTrackClick: (Track) -> Unit) {
     when (state) {
-        SearchState.Initial -> Unit
+        SearchState.Initial -> InformerState(stringResource(R.string.pm_search_initial), null)
         SearchState.Searching -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         is SearchState.Success -> LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
-            items(state.foundList, key = { it.id }) { track -> TrackListItem(track) { onTrackClick(track) } }
+            items(state.foundList, key = { it.id }) { track ->
+                TrackListItem(track) { onTrackClick(track) }
+                HorizontalDivider(thickness = 0.5.dp)
+            }
         }
-        is SearchState.Fail -> InformerState(state.error, if (state.empty) null else stringResource(R.string.pm_check_connection))
+        is SearchState.Fail -> InformerState(stringResource(if (state.empty) R.string.pm_no_tracks else R.string.pm_search_error), if (state.empty) null else stringResource(R.string.pm_check_connection))
     }
 }
 @Composable
@@ -111,11 +121,11 @@ private fun InformerState(title: String, subtitle: String?) {
 @Composable
 private fun TrackListItem(track: Track, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Icon(painterResource(android.R.drawable.ic_menu_gallery), null, Modifier.size(48.dp), tint = ScreenGray)
+        Image(painterResource(R.drawable.ic_music), null, Modifier.size(45.dp))
         Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f)) {
             Text(track.trackName, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text("${track.artistName} • ${track.trackTime}", fontSize = 11.sp, color = Color.Gray, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.pm_track_subtitle, track.artistName, track.trackTime), fontSize = 11.sp, color = Color.Gray, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Icon(painterResource(R.drawable.pm_ic_chevron), null, tint = ScreenGray)
     }
