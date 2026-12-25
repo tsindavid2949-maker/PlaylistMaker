@@ -1,41 +1,48 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pm_title">Playlist maker</string>
-    <string name="pm_search">Поиск</string>
-    <string name="pm_playlists">Плейлисты</string>
-    <string name="pm_favorites">Избранное</string>
-    <string name="pm_settings">Настройки</string>
-    <string name="pm_button_pressed">Нажата кнопка \"%1$s\"</string>
-    <string name="pm_back">Назад</string>
-    <string name="pm_clear_search">Очистить поиск</string>
-    <string name="pm_dark_theme">Тёмная тема</string>
-    <string name="pm_share_app">Поделиться приложением</string>
-    <string name="pm_contact_developers">Написать разработчикам</string>
-    <string name="pm_user_agreement">Пользовательское соглашение</string>
-    <string name="pm_share_text">https://practicum.yandex.ru/android-developer/</string>
-    <!-- Replace with your own email address before review. -->
-    <string name="pm_support_email" translatable="false">tsin.david@bk.ru</string>
-    <string name="pm_support_subject">Сообщение разработчикам и разработчицам приложения Playlist Maker</string>
-    <string name="pm_support_body">Спасибо разработчикам и разработчицам за крутое приложение!</string>
-    <string name="pm_agreement_url" translatable="false">https://yandex.ru/legal/practicum_offer/ru/</string>
-    <string name="pm_no_handler">Не найдено приложение для выполнения действия</string>
-    <string name="pm_details">О треке</string>
-    <string name="pm_check_connection">Проверьте подключение к интернету</string>
-    <string name="pm_search_initial">Введите строку для поиска</string>
-    <string name="pm_no_tracks">Ничего не найдено</string>
-    <string name="pm_search_error">Ошибка сервера или подключения</string>
-    <string name="pm_track_subtitle">%1$s • %2$s</string>
-    <string name="pm_history">История поиска</string>
-    <string name="pm_clear_history">Очистить историю</string>
-    <string name="pm_track_count">Треков: %1$d</string>
-    <string name="pm_new_playlist">Новый плейлист</string>
-    <string name="pm_playlist_name">Название</string>
-    <string name="pm_playlist_description">Описание</string>
-    <string name="pm_save">Сохранить</string>
-    <string name="pm_toggle_favorite">Добавить или убрать из избранного</string>
-    <string name="pm_add_to_playlist">Добавить в плейлист</string>
-    <string name="pm_retry">Обновить</string>
-    <string name="pm_unknown_track">Без названия</string>
-    <string name="pm_unknown_artist">Неизвестный исполнитель</string>
-    <string name="pm_playlist_unavailable">Плейлист недоступен</string>
+  <string name="pm_title">Playlist maker</string>
+  <string name="pm_search">Поиск</string>
+  <string name="pm_playlists">Плейлисты</string>
+  <string name="pm_favorites">Избранное</string>
+  <string name="pm_settings">Настройки</string>
+  <string name="pm_button_pressed">Нажата кнопка \"%1$s\"</string>
+  <string name="pm_back">Назад</string>
+  <string name="pm_clear_search">Очистить поиск</string>
+  <string name="pm_dark_theme">Тёмная тема</string>
+  <string name="pm_share_app">Поделиться приложением</string>
+  <string name="pm_contact_developers">Написать разработчикам</string>
+  <string name="pm_user_agreement">Пользовательское соглашение</string>
+  <string name="pm_share_text">https://practicum.yandex.ru/android-developer/</string>
+  <!-- Replace with your own email address before review. -->
+  <string name="pm_support_email" translatable="false">tsin.david@bk.ru</string>
+  <string name="pm_support_subject">Сообщение разработчикам и разработчицам приложения Playlist Maker</string>
+  <string name="pm_support_body">Спасибо разработчикам и разработчицам за крутое приложение!</string>
+  <string name="pm_agreement_url" translatable="false">https://yandex.ru/legal/practicum_offer/ru/</string>
+  <string name="pm_no_handler">Не найдено приложение для выполнения действия</string>
+  <string name="pm_details">О треке</string>
+  <string name="pm_check_connection">Проверьте подключение к интернету</string>
+  <string name="pm_search_initial">Введите строку для поиска</string>
+  <string name="pm_no_tracks">Ничего не найдено</string>
+  <string name="pm_search_error">Ошибка сервера или подключения</string>
+  <string name="pm_track_subtitle">%1$s • %2$s</string>
+  <string name="pm_history">История поиска</string>
+  <string name="pm_clear_history">Очистить историю</string>
+  <string name="pm_track_count">Треков: %1$d</string>
+  <string name="pm_new_playlist">Новый плейлист</string>
+  <string name="pm_playlist_name">Название</string>
+  <string name="pm_playlist_description">Описание</string>
+  <string name="pm_save">Сохранить</string>
+  <string name="pm_toggle_favorite">Добавить или убрать из избранного</string>
+  <string name="pm_add_to_playlist">Добавить в плейлист</string>
+  <string name="pm_retry">Обновить</string>
+  <string name="pm_unknown_track">Без названия</string>
+  <string name="pm_unknown_artist">Неизвестный исполнитель</string>
+  <string name="pm_playlist_unavailable">Плейлист недоступен</string>
+  <string name="pm_cover">Обложка плейлиста</string>
+  <string name="pm_select_cover">Выбрать обложку</string>
+  <string name="pm_merge_title">Объединить с плейлистом</string>
+  <string name="pm_merge_empty">Нет других плейлистов</string>
+  <string name="pm_merge_success">%1$s слит с %2$s</string>
+  <string name="pm_operation_error">Не удалось выполнить операцию</string>
+  <string name="pm_favorites_empty">Нет избранных треков</string>
 </resources>

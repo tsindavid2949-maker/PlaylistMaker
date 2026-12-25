@@ -9,6 +9,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
@@ -132,9 +133,10 @@ private fun InformerState(title: String, subtitle: String?, retry: (() -> Unit)?
         subtitle?.let { Spacer(Modifier.height(8.dp)); Text(it, color = ScreenGray) }
     }
 }
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
-fun TrackListItem(track: Track, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+fun TrackListItem(track: Track, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onLongClick).padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         AsyncImage(model=track.image.takeIf{it.isNotBlank()}, contentDescription=null, modifier=Modifier.size(45.dp), placeholder=painterResource(R.drawable.ic_music), error=painterResource(R.drawable.ic_music), fallback=painterResource(R.drawable.ic_music), contentScale=ContentScale.Crop)
         Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f)) {
