@@ -1,6 +1,11 @@
 package com.example.playlistmaker
 
 import android.app.Activity
+import android.net.Uri
+import com.google.gson.Gson
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import androidx.compose.runtime.remember
 import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
@@ -17,11 +22,13 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 enum class PlaylistScreen(val route: String) {
     MAIN("main"),
     SEARCH("search"),
-    SETTINGS("settings")
+    SETTINGS("settings"),
+    DETAILS("details/{trackJson}")
 }
 
 @Composable
-fun PlaylistHost(navController: NavHostController) {
+fun PlaylistHost(navController: NavHostController, searchViewModel: SearchViewModel) {
+    val gson = remember { Gson() }
     val context = LocalContext.current
     val entry by navController.currentBackStackEntryAsState()
     val mainScreen = entry?.destination?.route.let {
@@ -45,14 +52,20 @@ fun PlaylistHost(navController: NavHostController) {
     NavHost(navController = navController, startDestination = PlaylistScreen.MAIN.route) {
         composable(PlaylistScreen.MAIN.route) {
             MainScreen(
-                onSearchClick = { navController.openScreen(PlaylistScreen.SEARCH) },
+                onSearchClick = { searchViewModel.clearSearch(); navController.openScreen(PlaylistScreen.SEARCH) },
                 onPlaylistsClick = { showButtonToast(R.string.pm_playlists) },
                 onFavoritesClick = { showButtonToast(R.string.pm_favorites) },
                 onSettingsClick = { navController.openScreen(PlaylistScreen.SETTINGS) }
             )
         }
         composable(PlaylistScreen.SEARCH.route) {
-            SearchScreen(onBackClick = { navController.goBack() })
+            SearchScreen(searchViewModel, navigateToDetailScreen = { track ->
+                navController.navigate("details/${Uri.encode(gson.toJson(track))}") { launchSingleTop = true }
+            }, onBackClick = { searchViewModel.clearSearch(); navController.goBack() })
+        }
+        composable(PlaylistScreen.DETAILS.route, arguments = listOf(navArgument("trackJson") { type = NavType.StringType })) { entry ->
+            val track = entry.arguments?.getString("trackJson")?.let { gson.fromJson(it, Track::class.java) }
+            if (track != null) DetailsScreen(track) { navController.goBack() }
         }
         composable(PlaylistScreen.SETTINGS.route) {
             SettingsScreen(onBackClick = { navController.goBack() })
