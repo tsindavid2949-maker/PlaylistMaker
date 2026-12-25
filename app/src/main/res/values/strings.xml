@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pm_title">Playlist maker</string>
+    <string name="pm_search">Поиск</string>
+    <string name="pm_playlists">Плейлисты</string>
+    <string name="pm_favorites">Избранное</string>
+    <string name="pm_settings">Настройки</string>
+    <string name="pm_button_pressed">Нажата кнопка \"%1$s\"</string>
+    <string name="pm_back">Назад</string>
+    <string name="pm_clear_search">Очистить поиск</string>
+    <string name="pm_dark_theme">Тёмная тема</string>
+    <string name="pm_share_app">Поделиться приложением</string>
+    <string name="pm_contact_developers">Написать разработчикам</string>
+    <string name="pm_user_agreement">Пользовательское соглашение</string>
+    <string name="pm_share_text">https://practicum.yandex.ru/android-developer/</string>
+    <!-- Replace with your own email address before review. -->
+    <string name="pm_support_email" translatable="false">tsin.david@bk.ru</string>
+    <string name="pm_support_subject">Сообщение разработчикам и разработчицам приложения Playlist Maker</string>
+    <string name="pm_support_body">Спасибо разработчикам и разработчицам за крутое приложение!</string>
+    <string name="pm_agreement_url" translatable="false">https://yandex.ru/legal/practicum_offer/ru/</string>
+    <string name="pm_no_handler">Не найдено приложение для выполнения действия</string>
+</resources>

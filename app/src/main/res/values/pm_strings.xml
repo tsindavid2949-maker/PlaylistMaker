@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="pm_title">Playlist maker</string>
-    <string name="pm_search">Поиск</string>
-    <string name="pm_playlists">Плейлисты</string>
-    <string name="pm_favorites">Избранное</string>
-    <string name="pm_settings">Настройки</string>
-    <string name="pm_button_pressed">Нажата кнопка \"%1$s\"</string>
-</resources>
