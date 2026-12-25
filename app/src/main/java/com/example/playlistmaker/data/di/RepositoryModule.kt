@@ -17,6 +17,7 @@ val repositoryModule=module {
    .addConverterFactory(retrofit2.converter.gson.GsonConverterFactory.create()).build()
    .create(com.example.playlistmaker.data.network.ItunesApi::class.java)
  }
+ factory<NetworkClient>{com.example.playlistmaker.data.network.RetrofitNetworkClient(get())}
  factory<TracksRepository>{TracksRepositoryImpl(get(),get())}
  factory<PlaylistsRepository>{PlaylistsRepositoryImpl(get())}
  factory<SearchHistoryRepository>{SearchHistoryRepositoryImpl(get())}

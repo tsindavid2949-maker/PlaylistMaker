@@ -17,7 +17,7 @@ import com.example.playlistmaker.ui.search.TrackListItem
   val p=playlist
   if(p==null){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center){Text(stringResource(R.string.pm_playlist_unavailable))}}
   else LazyColumn(modifier.fillMaxSize(),contentPadding=PaddingValues(16.dp)){
-   item { Column(Modifier.fillMaxWidth(),horizontalAlignment=Alignment.CenterHorizontally){Image(painterResource(R.drawable.ic_music),null,Modifier.size(200.dp));Spacer(Modifier.height(16.dp));Text(p.name,style=MaterialTheme.typography.headlineSmall);Text(p.description);Text(stringResource(R.string.pm_track_count,p.tracks.size));Spacer(Modifier.height(16.dp))} }
+   item { Column(Modifier.fillMaxWidth(),horizontalAlignment=Alignment.CenterHorizontally){PlaylistCover(p.coverImageUri,Modifier.size(205.dp));Spacer(Modifier.height(16.dp));Text(p.name,style=MaterialTheme.typography.headlineSmall);Text(p.description);Text(stringResource(R.string.pm_track_count,p.tracks.size));Spacer(Modifier.height(16.dp))} }
    items(p.tracks,key={it.id}){track->TrackListItem(track){navigateToTrack(track)};HorizontalDivider()}
   }
  }

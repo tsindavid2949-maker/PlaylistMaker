@@ -22,12 +22,14 @@ fun PlaylistWithTracks.toDomain()=Playlist(playlist.id,playlist.name,playlist.de
  @Query("UPDATE tracks SET favorite=:favorite WHERE id=:id") suspend fun setFavorite(id:Long,favorite:Boolean)
 }
 @Dao interface PlaylistDao {
+ @Query("SELECT * FROM playlists WHERE id=:id") suspend fun find(id:Long):PlaylistEntity?
  @Insert suspend fun insertPlaylist(playlist:PlaylistEntity):Long
  @Query("DELETE FROM playlists WHERE id=:id") suspend fun delete(id:Long)
  @Transaction @Query("SELECT * FROM playlists ORDER BY id") fun all():Flow<List<PlaylistWithTracks>>
  @Transaction @Query("SELECT * FROM playlists WHERE id=:id") fun observe(id:Long):Flow<PlaylistWithTracks?>
 }
 @Dao interface PlaylistTrackDao {
+ @Query("INSERT OR IGNORE INTO playlist_tracks (playlistId,trackId) SELECT :targetId,trackId FROM playlist_tracks WHERE playlistId=:sourceId") suspend fun copyLinks(sourceId:Long,targetId:Long)
  @Insert(onConflict=OnConflictStrategy.IGNORE) suspend fun add(ref:PlaylistTrackEntity):Long
  @Query("DELETE FROM playlist_tracks WHERE trackId=:trackId AND playlistId=:playlistId") suspend fun remove(trackId:Long,playlistId:Long)
  @Query("SELECT tracks.* FROM tracks INNER JOIN playlist_tracks ON tracks.id=playlist_tracks.trackId WHERE playlist_tracks.playlistId=:playlistId") fun tracks(playlistId:Long):Flow<List<TrackEntity>>
