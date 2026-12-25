@@ -1,11 +1,19 @@
-import com.example.playlistmaker.data.Storage
-import com.example.playlistmaker.data.repository.TracksRepositoryImpl
+import com.example.playlistmaker.data.DatabaseMock
+import com.example.playlistmaker.data.repository.*
 import kotlinx.coroutines.*
-fun main() = runBlocking {
- val r = TracksRepositoryImpl(Storage())
- coroutineScope {
- listOf("Beatles" to 8, "girl" to 1, "Metallica" to 0, "Yesterday" to 1).map { (q,n) -> async { val result=r.searchTracksContains(q); check(result.size==n); check(result.all { it.trackTime.matches(Regex("[0-9]{2}:[0-9]{2}")) }); println("PASS $q: ${result.size}") } }.awaitAll()
- }
- check(r.searchTracksContains("Girl").single().trackTime=="02:18")
- val job=launch { r.searchTracksContains("Beatles"); error("not cancelled") }; delay(50); job.cancelAndJoin(); check(job.isCancelled); println("PASS cancellation and duration")
+import kotlinx.coroutines.flow.first
+fun main()=runBlocking {
+ val db=DatabaseMock();val tracks=TracksRepositoryImpl(db);val playlists=PlaylistsRepositoryImpl(db);val history=SearchHistoryRepositoryImpl(db)
+ check(tracks.searchTracks("beatles").size==8)
+ val t=tracks.searchTracks("girl").single();check(t.trackTime=="02:18")
+ check(tracks.searchTracks("missing").isEmpty())
+ playlists.addNewPlaylist("Test", "Description");val p=playlists.getAllPlaylists().first().last();check(p.name=="Test")
+ tracks.addTrackToPlaylist(t.id,p.id);tracks.addTrackToPlaylist(t.id,p.id);check(playlists.getPlaylist(p.id).first()!!.tracks.size==1)
+ check(tracks.getTrackByNameAndArtist(t).first()!!.playlistId==p.id)
+ tracks.updateTrackFavoriteStatus(t,true);check(tracks.getFavoriteTracks().first().single().id==t.id)
+ tracks.updateTrackFavoriteStatus(t,false);check(tracks.getFavoriteTracks().first().isEmpty())
+ history.addToHistory("Girl");history.addToHistory("girl");check(history.getHistory().first().count{it.equals("girl",true)}==1)
+ history.clearHistory();check(history.getHistory().first().isEmpty())
+ playlists.deletePlaylistById(p.id);check(playlists.getPlaylist(p.id).first()==null);check(tracks.getTrackByNameAndArtist(t).first()!!.playlistId==null)
+ println("PASS: search, duration, empty result, playlist creation, deduplication, playlistId, favorite on/off, history, deletion")
 }

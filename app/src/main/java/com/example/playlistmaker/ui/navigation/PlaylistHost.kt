@@ -7,6 +7,7 @@ import com.example.playlistmaker.ui.settings.SettingsScreen
 import com.example.playlistmaker.ui.details.DetailsScreen
 import com.example.playlistmaker.R
 
+import com.example.playlistmaker.ui.playlists.*
 import android.app.Activity
 import android.net.Uri
 import com.google.gson.Gson
@@ -30,11 +31,11 @@ enum class PlaylistScreen(val route: String) {
     MAIN("main"),
     SEARCH("search"),
     SETTINGS("settings"),
-    DETAILS("details/{trackJson}")
+    DETAILS("details/{trackJson}"), PLAYLISTS("playlists"), NEW_PLAYLIST("new_playlist"), FAVORITES("favorites"), PLAYLIST("playlist/{id}")
 }
 
 @Composable
-fun PlaylistHost(navController: NavHostController, searchViewModel: SearchViewModel) {
+fun PlaylistHost(navController: NavHostController, searchViewModel: SearchViewModel, playlistsViewModel: PlaylistsViewModel) {
     val gson = remember { Gson() }
     val context = LocalContext.current
     val entry by navController.currentBackStackEntryAsState()
@@ -60,8 +61,8 @@ fun PlaylistHost(navController: NavHostController, searchViewModel: SearchViewMo
         composable(PlaylistScreen.MAIN.route) {
             MainScreen(
                 onSearchClick = { searchViewModel.clearSearch(); navController.openScreen(PlaylistScreen.SEARCH) },
-                onPlaylistsClick = { showButtonToast(R.string.pm_playlists) },
-                onFavoritesClick = { showButtonToast(R.string.pm_favorites) },
+                onPlaylistsClick = { navController.openScreen(PlaylistScreen.PLAYLISTS) },
+                onFavoritesClick = { navController.openScreen(PlaylistScreen.FAVORITES) },
                 onSettingsClick = { navController.openScreen(PlaylistScreen.SETTINGS) }
             )
         }
@@ -72,8 +73,12 @@ fun PlaylistHost(navController: NavHostController, searchViewModel: SearchViewMo
         }
         composable(PlaylistScreen.DETAILS.route, arguments = listOf(navArgument("trackJson") { type = NavType.StringType })) { entry ->
             val track = entry.arguments?.getString("trackJson")?.let { gson.fromJson(it, Track::class.java) }
-            if (track != null) DetailsScreen(track) { navController.goBack() }
+            if (track != null) DetailsScreen(track, playlistsViewModel) { navController.goBack() }
         }
+        composable(PlaylistScreen.PLAYLISTS.route) { PlaylistsScreen(playlistsViewModel, { navController.openScreen(PlaylistScreen.NEW_PLAYLIST) }, { navController.navigate("playlist/$it") }, { navController.goBack() }) }
+        composable(PlaylistScreen.NEW_PLAYLIST.route) { NewPlaylistScreen(playlistsViewModel) { navController.goBack() } }
+        composable(PlaylistScreen.FAVORITES.route) { FavoritesScreen { navController.goBack() } }
+        composable(PlaylistScreen.PLAYLIST.route, arguments=listOf(navArgument("id"){type=NavType.LongType})) { entry -> PlaylistDetailsScreen(entry.arguments?.getLong("id") ?: 0L, playlistsViewModel) { navController.goBack() } }
         composable(PlaylistScreen.SETTINGS.route) {
             SettingsScreen(onBackClick = { navController.goBack() })
         }

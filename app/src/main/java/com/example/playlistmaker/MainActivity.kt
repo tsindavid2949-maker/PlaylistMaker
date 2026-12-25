@@ -14,6 +14,7 @@ import androidx.navigation.compose.rememberNavController
 
 class MainActivity : ComponentActivity() {
     private val searchViewModel: SearchViewModel by viewModel()
+    private val playlistsViewModel: com.example.playlistmaker.ui.playlists.PlaylistsViewModel by viewModel()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
@@ -26,7 +27,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaterialTheme(colorScheme = lightColorScheme()) {
                 val navController = rememberNavController()
-                PlaylistHost(navController, searchViewModel)
+                PlaylistHost(navController, searchViewModel, playlistsViewModel)
             }
         }
     }
