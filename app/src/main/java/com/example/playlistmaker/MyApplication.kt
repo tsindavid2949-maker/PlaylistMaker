@@ -14,7 +14,8 @@ class MyApplication : Application() {
         startKoin {
             androidContext(this@MyApplication)
             val viewModelModule = module {
-                viewModel { SearchViewModel(get()) }
+                viewModel { SearchViewModel(get(), get()) }
+                viewModel { com.example.playlistmaker.ui.playlists.PlaylistsViewModel(get(), get()) }
             }
             modules(repositoryModule, viewModelModule)
         }

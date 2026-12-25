@@ -25,4 +25,13 @@
     <string name="pm_no_tracks">Ничего не найдено</string>
     <string name="pm_search_error">Ошибка при поиске</string>
     <string name="pm_track_subtitle">%1$s • %2$s</string>
+    <string name="pm_history">История поиска</string>
+    <string name="pm_clear_history">Очистить историю</string>
+    <string name="pm_track_count">Треков: %1$d</string>
+    <string name="pm_new_playlist">Новый плейлист</string>
+    <string name="pm_playlist_name">Название</string>
+    <string name="pm_playlist_description">Описание</string>
+    <string name="pm_save">Сохранить</string>
+    <string name="pm_toggle_favorite">Добавить или убрать из избранного</string>
+    <string name="pm_add_to_playlist">Добавить в плейлист</string>
 </resources>

@@ -49,7 +49,7 @@ fun SearchScreen(searchViewModel: SearchViewModel, navigateToDetailScreen: (Trac
     ScreenLayout(titleRes = R.string.pm_search, onBackClick = onBackClick) {
         BasicTextField(
             value = query,
-            onValueChange = { query = it },
+            onValueChange = { query = it; searchViewModel.searchTracks(it, debounce = true) },
             singleLine = true,
             textStyle = TextStyle(color = ScreenText, fontSize = 16.sp),
             cursorBrush = SolidColor(Color(0xFF3772E7)),
@@ -93,7 +93,14 @@ fun SearchScreen(searchViewModel: SearchViewModel, navigateToDetailScreen: (Trac
                 }
             }
         )
-        SearchResults(state, navigateToDetailScreen)
+        val history by searchViewModel.history.collectAsState(emptyList())
+        if (query.isBlank() && history.isNotEmpty()) {
+            LazyColumn(Modifier.fillMaxWidth().padding(16.dp)) {
+                item { Text(stringResource(R.string.pm_history)) }
+                items(history) { word -> Text(word, Modifier.fillMaxWidth().clickable { query = word; submit() }.padding(12.dp)) }
+                item { androidx.compose.material3.TextButton(onClick = searchViewModel::clearHistory) { Text(stringResource(R.string.pm_clear_history)) } }
+            }
+        } else SearchResults(state, navigateToDetailScreen)
     }
 }
 

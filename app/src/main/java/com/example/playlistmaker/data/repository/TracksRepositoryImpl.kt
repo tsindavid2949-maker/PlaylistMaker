@@ -1,21 +1,12 @@
 package com.example.playlistmaker.data.repository
-import com.example.playlistmaker.domain.model.Track
+import com.example.playlistmaker.data.DatabaseMock
 import com.example.playlistmaker.domain.api.TracksRepository
-import com.example.playlistmaker.data.Storage
-
-import kotlinx.coroutines.delay
-import java.util.Locale
-
-class TracksRepositoryImpl(private val storage: Storage) : TracksRepository {
-    override suspend fun searchTracksContains(expression: String): List<Track> {
-        delay(3000)
-        return storage.tracksDto.filter {
-            it.trackName.contains(expression, ignoreCase = true) ||
-                it.artistName.contains(expression, ignoreCase = true)
-        }.map {
-            val seconds = it.trackTimeMillis / 1000
-            Track(it.id, it.trackName, it.artistName,
-                String.format(Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60))
-        }
-    }
+import com.example.playlistmaker.domain.model.Track
+class TracksRepositoryImpl(private val database:DatabaseMock):TracksRepository {
+ override suspend fun searchTracks(expression:String)=database.searchTracks(expression)
+ override fun getTrackByNameAndArtist(track:Track)=database.getTrackByNameAndArtist(track)
+ override fun getFavoriteTracks()=database.getFavoriteTracks()
+ override suspend fun addTrackToPlaylist(trackId:Long,playlistId:Long)=database.addTrackToPlaylist(trackId,playlistId)
+ override suspend fun removeTrackFromPlaylist(trackId:Long,playlistId:Long)=database.removeTrackFromPlaylist(trackId,playlistId)
+ override suspend fun updateTrackFavoriteStatus(track:Track,isFavorite:Boolean)=database.updateFavoriteStatus(track.id,isFavorite)
 }
