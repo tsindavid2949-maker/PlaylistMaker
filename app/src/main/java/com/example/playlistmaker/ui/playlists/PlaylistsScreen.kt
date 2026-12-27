@@ -38,11 +38,14 @@ import com.example.playlistmaker.ui.search.TrackListItem
  val playlists by vm.playlists.collectAsState(emptyList())
  var sourceId by rememberSaveable{mutableStateOf<Long?>(null)}
  var busy by remember{mutableStateOf(false)}
+ var actionId by rememberSaveable{mutableStateOf<Long?>(null)}
  val context=LocalContext.current
  ScreenLayout(R.string.pm_playlists,back){Box(Modifier.fillMaxSize()){
-  LazyColumn(contentPadding=PaddingValues(bottom=96.dp)){items(playlists,key={it.id}){p->PlaylistListItem(p,onLongClick={sourceId=p.id}){open(p.id)};HorizontalDivider()}}
+  LazyColumn(contentPadding=PaddingValues(bottom=96.dp)){items(playlists,key={it.id}){p->PlaylistListItem(p,onLongClick={actionId=p.id}){open(p.id)};HorizontalDivider()}}
   FloatingActionButton(onClick=add,modifier=Modifier.align(Alignment.BottomEnd).padding(32.dp),shape=CircleShape,containerColor=Color.Gray,contentColor=Color.White){Text("+",style=MaterialTheme.typography.headlineMedium)}
  }}
+ val action=playlists.firstOrNull{it.id==actionId}
+ if(action!=null) AlertDialog(onDismissRequest={if(!busy)actionId=null},title={Text(action.name)},text={Text(stringResource(R.string.pm_playlist_actions))},confirmButton={TextButton(enabled=!busy,onClick={busy=true;vm.deletePlaylist(action.id){ok->busy=false;actionId=null;Toast.makeText(context,if(ok)R.string.pm_playlist_deleted else R.string.pm_operation_error,Toast.LENGTH_SHORT).show()}}){Text(stringResource(R.string.pm_delete_playlist))}},dismissButton={Row{TextButton(enabled=!busy,onClick={actionId=null;sourceId=action.id}){Text(stringResource(R.string.pm_merge_title))};TextButton(enabled=!busy,onClick={actionId=null}){Text(stringResource(R.string.pm_cancel))}}})
  val source=playlists.firstOrNull{it.id==sourceId}
  if(source!=null){ModalBottomSheet(onDismissRequest={if(!busy)sourceId=null}){
   Text(stringResource(R.string.pm_merge_title),Modifier.padding(16.dp),style=MaterialTheme.typography.titleLarge)
@@ -66,5 +69,15 @@ import com.example.playlistmaker.ui.search.TrackListItem
 }
 @Composable fun FavoritesScreen(vm:PlaylistsViewModel,open:(Track)->Unit,back:()->Unit){
  val tracks by vm.favoriteList.collectAsState(emptyList())
- ScreenLayout(R.string.pm_favorites,back){if(tracks.isEmpty())Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center){Text(stringResource(R.string.pm_favorites_empty))}else LazyColumn(Modifier.padding(horizontal=16.dp)){items(tracks,key={it.id}){track->TrackListItem(track,onLongClick={vm.toggleFavorite(track,false)}){open(track)};HorizontalDivider(thickness=0.5.dp)}}}
+ val context=LocalContext.current
+ ScreenLayout(R.string.pm_favorites,back){
+  if(tracks.isEmpty()) Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center){
+   Column(horizontalAlignment=Alignment.CenterHorizontally){
+    Image(painterResource(R.drawable.pm_empty),null,Modifier.size(112.dp),colorFilter=androidx.compose.ui.graphics.ColorFilter.tint(Color.Gray))
+    Spacer(Modifier.height(16.dp));Text(stringResource(R.string.pm_favorites_empty))
+   }
+  } else LazyColumn(Modifier.padding(horizontal=16.dp)){
+   items(tracks,key={it.id}){track->TrackListItem(track,onLongClick={vm.toggleFavorite(track,false){ok->if(!ok)Toast.makeText(context,R.string.pm_operation_error,Toast.LENGTH_SHORT).show()}}){open(track)};HorizontalDivider(thickness=0.5.dp)}
+  }
+ }
 }

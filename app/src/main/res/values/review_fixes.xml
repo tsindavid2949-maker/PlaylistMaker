@@ -1,0 +1,7 @@
+<resources>
+    <string name="pm_playlist_actions">Удалить плейлист или объединить его с другим?</string>
+    <string name="pm_delete_playlist">Удалить плейлист</string>
+    <string name="pm_delete_confirm">Удалить этот плейлист? Треки в других плейлистах и избранном сохранятся.</string>
+    <string name="pm_playlist_deleted">Плейлист удалён</string>
+    <string name="pm_cancel">Отмена</string>
+</resources>
